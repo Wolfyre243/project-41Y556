@@ -1,0 +1,26 @@
+{
+  "name": "project-41y556",
+  "description": "The renaissance of an old friend.",
+  "scripts": {
+    "dev": "concurrently \"npm run dev --workspace=server\" \"npm run dev --workspace=client\"",
+    "build": "tsc -b",
+    "build:watch": "tsc -b -w",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [],
+  "license": "Apache-2.0",
+  "workspaces": [
+    "packages/*",
+    "client",
+    "server"
+  ],
+  "engines": {
+    "node": ">=20.19.0",
+    "npm": ">=10.8.2"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1",
+    "prettier-plugin-tailwindcss": "^0.7.2",
+    "typescript": "^5.9.3"
+  }
+}
