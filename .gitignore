@@ -47,4 +47,6 @@ playwright-report/
 coverage/
 */coverage/
 
-runner-entrypt.sh
+# Model Stuff
+modelfiles
+*.wav

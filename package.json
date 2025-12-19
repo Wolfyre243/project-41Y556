@@ -3,8 +3,7 @@
   "description": "The renaissance of an old friend.",
   "scripts": {
     "dev": "concurrently \"npm run dev --workspace=server\" \"npm run dev --workspace=client\"",
-    "build": "tsc -b",
-    "build:watch": "tsc -b -w",
+    "dev:docker": "docker compose -f ./docker-compose.yml up --build -d",
     "typecheck": "tsc --noEmit"
   },
   "keywords": [],

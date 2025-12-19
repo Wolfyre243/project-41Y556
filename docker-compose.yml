@@ -1,0 +1,42 @@
+name: project-41Y556
+
+services:
+  server:
+    build:
+      context: ./server
+    container_name: server
+    ports:
+      - "5175:5175"
+    env_file:
+      - ./server/.env
+    platform: linux/amd64
+    networks:
+      - default
+    depends_on:
+      - ollama
+
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ./modelfiles:/modelfiles # Store models in /modelfiles
+      - ollama_data:/root/.ollama
+    environment:
+      - OLLAMA_MODELS=/modelfiles # Point to the custom model directory
+    entrypoint: ["/bin/sh", "/modelfiles/preload.sh"]
+    networks:
+      - default
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:11434"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+
+volumes:
+  ollama_data:
+
+networks:
+  default:
+    driver: bridge
