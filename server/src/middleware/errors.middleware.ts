@@ -1,6 +1,6 @@
 import type { Request, Response, NextFunction } from 'express';
-import { APIError } from '../classes/APIError';
-import logger from '../lib/logger';
+import { APIError } from '@/classes/APIError';
+import logger from '@/lib/logger';
 
 export const notFoundHandler = (req: Request, res: Response, next: NextFunction) => {
   logger.warning(`Route not found: ${req.method} ${req.path}`);

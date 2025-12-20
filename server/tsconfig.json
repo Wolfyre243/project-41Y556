@@ -24,12 +24,9 @@
     "paths": {
       "@/*": ["./src/*"]
     },
-    "noEmit": true,
   },
   "include": ["src/**/*"],
   "exclude": ["node_modules", "dist"],
   // Add project references here
-  "references": [
-
-  ]
+  "references": []
 }
