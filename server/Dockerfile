@@ -19,7 +19,6 @@ RUN npm --omit=dev -f install
 
 # Set environment variables
 # ENV NODE_ENV=production
-ENV OLLAMA_URL=http://ollama:11434
 
 EXPOSE 5175
 CMD ["node", "dist/app.js"]
